@@ -1,3 +1,19 @@
+const nameReplay = document.querySelector(".name-replay");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function updateNameReplay() {
+  nameReplay.disabled = reducedMotion.matches;
+}
+
+updateNameReplay();
+reducedMotion.addEventListener("change", updateNameReplay);
+nameReplay.addEventListener("click", () => {
+  nameReplay.classList.remove("name-animated");
+  // Resolve the removed animation before applying it again.
+  void nameReplay.offsetWidth;
+  nameReplay.classList.add("name-animated");
+});
+
 const positions = [...document.querySelectorAll(".position")];
 const togglePositions = document.querySelector("#toggle-positions");
 

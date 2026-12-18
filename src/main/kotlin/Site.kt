@@ -72,7 +72,9 @@ private fun page(analytics: String) = """
         <section class="hero" aria-labelledby="name">
           <div class="hero-copy">
             <p class="role">QA Automation Engineer <span>·</span> Backend &amp; API</p>
-            <h1 id="name" aria-label="${name.html()}">${animatedName()}</h1>
+            <h1 id="name" aria-label="${name.html()}">
+              <button class="name-replay name-animated" type="button" aria-label="Replay name animation" disabled>${animatedName()}</button>
+            </h1>
             <p class="intro">${profile.html()}</p>
             <a class="download" href="$pdf" download data-umami-event="download_cv">Download CV <span>PDF ↓</span></a>
           </div>
