@@ -53,13 +53,36 @@ internal val positions = listOf(
     ),
 )
 
-internal val skills = linkedMapOf(
-    "Test automation" to "Kotlin, JUnit 5, Rest Assured, Kotest, Postman/Newman, Python, pytest, Selenium",
-    "Backend & data" to "REST APIs, Kafka, PostgreSQL, MS SQL Server, mocks, Splunk, Grafana",
-    "Tools & practices" to "Git, GitLab CI/CD, Jenkins, Argo CD, GitOps, Jira, E2E and regression testing",
-    "AI tools" to "Claude Code, Codex",
-    "Languages" to "Russian (native), English (B2), Portuguese (elementary)",
+internal data class Skill(val label: String, val logo: String? = null)
+
+internal val skills = listOf(
+    Skill("Kotlin", "kotlin"),
+    Skill("JUnit 5", "junit"),
+    Skill("REST Assured", "rest-assured"),
+    Skill("Kotest", "kotest"),
+    Skill("Postman / Newman", "postman"),
+    Skill("Python", "python"),
+    Skill("pytest", "pytest"),
+    Skill("Selenium", "selenium"),
+    Skill("REST APIs"),
+    Skill("Kafka", "apachekafka"),
+    Skill("PostgreSQL", "postgresql"),
+    Skill("MS SQL Server", "microsoftsqlserver"),
+    Skill("Mocks"),
+    Skill("Splunk", "splunk"),
+    Skill("Grafana", "grafana"),
+    Skill("Git", "git"),
+    Skill("GitLab CI/CD", "gitlab"),
+    Skill("Jenkins", "jenkins"),
+    Skill("Argo CD", "argocd"),
+    Skill("GitOps"),
+    Skill("Jira", "jira"),
+    Skill("E2E & regression testing"),
+    Skill("Claude Code", "claude"),
+    Skill("Codex", "codex"),
 )
+
+internal val languages = listOf("Russian (native)", "English (B2)", "Portuguese (elementary)")
 
 internal data class Credential(val title: String, val description: String, val dates: String)
 
