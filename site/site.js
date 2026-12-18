@@ -31,9 +31,13 @@ function tickleOctopus() {
 octopusButton.addEventListener("pointerenter", (event) => {
   if (event.pointerType === "mouse" && !octopusButton.disabled) {
     tickleOctopus();
+    window.umami?.track("tickle_octopus", { interaction: "hover" });
   }
 });
-octopusButton.addEventListener("click", tickleOctopus);
+octopusButton.addEventListener("click", () => {
+  tickleOctopus();
+  window.umami?.track("tickle_octopus", { interaction: "activate" });
+});
 
 if (!reducedMotion.matches && "IntersectionObserver" in window) {
   const note = document.querySelector(".octopus-note");
@@ -87,6 +91,21 @@ for (const position of positions) {
 const runButton = document.querySelector("#run-tests");
 const passedCount = document.querySelector("#passed-count");
 const results = document.querySelectorAll(".demo-result");
+const testDetails = document.querySelector(".demo-details");
+
+testDetails.addEventListener("toggle", () => {
+  if (testDetails.open) {
+    window.umami?.track("expand_test_details");
+  }
+});
+
+for (const testCase of testDetails.querySelectorAll(".demo-case")) {
+  testCase.addEventListener("toggle", () => {
+    if (testCase.open) {
+      window.umami?.track("expand_test_case", { test: testCase.dataset.test });
+    }
+  });
+}
 
 function setRunState(result, state) {
   result.dataset.state = state.toLowerCase();
@@ -96,6 +115,7 @@ function setRunState(result, state) {
 runButton.hidden = false;
 runButton.addEventListener("click", async () => {
   runButton.disabled = true;
+  window.umami?.track("run_test_demo");
   runButton.textContent = "Running…";
   passedCount.textContent = "0";
   for (const result of results) {

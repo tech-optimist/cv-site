@@ -219,7 +219,7 @@ private fun positionCard(position: Position) = """
 """.trimIndent()
 
 private fun demoCheck(check: DemoCase) = """
-    <details class="demo-case">
+    <details class="demo-case" data-test="${check.name.html()}">
       <summary><code>${check.name.html()}</code><span class="expand-mark" aria-hidden="true"></span></summary>
       <p>${check.explanationHtml}</p>
     </details>
