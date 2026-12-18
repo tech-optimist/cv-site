@@ -64,7 +64,22 @@ h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
 .role { margin-bottom: 1.05rem; color: var(--green); font: .79rem/1.65 var(--mono); letter-spacing: .025em; }
 .role span { margin-inline: .18em; }
 h1 { font-size: clamp(3.4rem, 9.5vw, 7.5rem); letter-spacing: -.065em; line-height: .88; }
-h1 span { color: var(--green); }
+.name-line { display: block; white-space: nowrap; }
+.name-letter { display: inline-block; }
+.name-period { color: var(--green); --letter-lift: -.28em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .name-letter {
+    animation: name-wave .58s ease-in-out;
+    animation-delay: calc(120ms + var(--letter-index) * 65ms);
+  }
+
+  @keyframes name-wave {
+    0%, 100% { transform: translateY(0); }
+    42% { transform: translateY(var(--letter-lift, -.14em)); }
+    75% { transform: translateY(.025em); }
+  }
+}
 .intro { max-width: 60ch; margin-top: 1.6rem; color: var(--muted); }
 .download {
   display: inline-flex;

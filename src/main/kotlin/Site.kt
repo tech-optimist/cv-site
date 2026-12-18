@@ -72,7 +72,7 @@ private fun page(analytics: String) = """
         <section class="hero" aria-labelledby="name">
           <div class="hero-copy">
             <p class="role">QA Automation Engineer <span>·</span> Backend &amp; API</p>
-            <h1 id="name">Andrey<br>Stalitsyn<span>.</span></h1>
+            <h1 id="name" aria-label="${name.html()}">${animatedName()}</h1>
             <p class="intro">${profile.html()}</p>
             <a class="download" href="$pdf" download data-umami-event="download_cv">Download CV <span>PDF ↓</span></a>
           </div>
@@ -150,6 +150,19 @@ private fun page(analytics: String) = """
     </body>
     </html>
 """.trimIndent() + "\n"
+
+private fun animatedName(): String {
+    val (firstName, lastName) = name.split(' ', limit = 2)
+    return nameLine(firstName, 0) + nameLine("$lastName.", firstName.length)
+}
+
+private fun nameLine(text: String, startIndex: Int): String {
+    val letters = text.mapIndexed { index, letter ->
+        val styleClass = if (letter == '.') "name-letter name-period" else "name-letter"
+        """<span class="$styleClass" style="--letter-index: ${startIndex + index}">${letter.toString().html()}</span>"""
+    }.joinToString("")
+    return """<span class="name-line" aria-hidden="true">$letters</span>"""
+}
 
 private fun positionCard(position: Position) = """
     <details class="position" data-position="${position.id.html()}">
