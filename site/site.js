@@ -1,21 +1,59 @@
 const nameReplay = document.querySelector(".name-replay");
+const octopusButton = document.querySelector(".octopus-button");
 const skillCloud = document.querySelector("#skill-cloud");
 const skillMotion = document.querySelector("#toggle-skills-motion");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function updateMotionControls() {
   nameReplay.disabled = reducedMotion.matches;
+  octopusButton.disabled = reducedMotion.matches;
   skillMotion.hidden = reducedMotion.matches;
+}
+
+function restartAnimation(element, className) {
+  element.classList.remove(className);
+  // Resolve the removed animation before applying it again.
+  void element.offsetWidth;
+  element.classList.add(className);
 }
 
 updateMotionControls();
 reducedMotion.addEventListener("change", updateMotionControls);
 nameReplay.addEventListener("click", () => {
-  nameReplay.classList.remove("name-animated");
-  // Resolve the removed animation before applying it again.
-  void nameReplay.offsetWidth;
-  nameReplay.classList.add("name-animated");
+  restartAnimation(nameReplay, "name-animated");
 });
+
+function tickleOctopus() {
+  octopusButton.classList.remove("octopus-intro");
+  restartAnimation(octopusButton, "octopus-tickled");
+}
+
+octopusButton.addEventListener("pointerenter", (event) => {
+  if (event.pointerType === "mouse" && !octopusButton.disabled) {
+    tickleOctopus();
+    window.umami?.track("tickle_octopus", { interaction: "hover" });
+  }
+});
+octopusButton.addEventListener("click", () => {
+  tickleOctopus();
+  window.umami?.track("tickle_octopus", { interaction: "activate" });
+});
+
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const note = document.querySelector(".octopus-note");
+  const revealThreshold = 0.45;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= revealThreshold) {
+      note.classList.add("ink-revealed");
+      octopusButton.classList.remove("octopus-tickled");
+      octopusButton.classList.add("octopus-intro");
+      observer.disconnect();
+    }
+  }, { threshold: revealThreshold });
+
+  note.classList.add("ink-ready");
+  observer.observe(note);
+}
 
 skillMotion.addEventListener("click", () => {
   const paused = skillCloud.classList.toggle("motion-paused");
@@ -53,6 +91,21 @@ for (const position of positions) {
 const runButton = document.querySelector("#run-tests");
 const passedCount = document.querySelector("#passed-count");
 const results = document.querySelectorAll(".demo-result");
+const testDetails = document.querySelector(".demo-details");
+
+testDetails.addEventListener("toggle", () => {
+  if (testDetails.open) {
+    window.umami?.track("expand_test_details");
+  }
+});
+
+for (const testCase of testDetails.querySelectorAll(".demo-case")) {
+  testCase.addEventListener("toggle", () => {
+    if (testCase.open) {
+      window.umami?.track("expand_test_case", { test: testCase.dataset.test });
+    }
+  });
+}
 
 function setRunState(result, state) {
   result.dataset.state = state.toLowerCase();
@@ -62,6 +115,7 @@ function setRunState(result, state) {
 runButton.hidden = false;
 runButton.addEventListener("click", async () => {
   runButton.disabled = true;
+  window.umami?.track("run_test_demo");
   runButton.textContent = "Running…";
   passedCount.textContent = "0";
   for (const result of results) {
