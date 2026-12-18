@@ -1,21 +1,55 @@
 const nameReplay = document.querySelector(".name-replay");
+const octopusButton = document.querySelector(".octopus-button");
 const skillCloud = document.querySelector("#skill-cloud");
 const skillMotion = document.querySelector("#toggle-skills-motion");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function updateMotionControls() {
   nameReplay.disabled = reducedMotion.matches;
+  octopusButton.disabled = reducedMotion.matches;
   skillMotion.hidden = reducedMotion.matches;
+}
+
+function restartAnimation(element, className) {
+  element.classList.remove(className);
+  // Resolve the removed animation before applying it again.
+  void element.offsetWidth;
+  element.classList.add(className);
 }
 
 updateMotionControls();
 reducedMotion.addEventListener("change", updateMotionControls);
 nameReplay.addEventListener("click", () => {
-  nameReplay.classList.remove("name-animated");
-  // Resolve the removed animation before applying it again.
-  void nameReplay.offsetWidth;
-  nameReplay.classList.add("name-animated");
+  restartAnimation(nameReplay, "name-animated");
 });
+
+function tickleOctopus() {
+  octopusButton.classList.remove("octopus-intro");
+  restartAnimation(octopusButton, "octopus-tickled");
+}
+
+octopusButton.addEventListener("pointerenter", (event) => {
+  if (event.pointerType === "mouse" && !octopusButton.disabled) {
+    tickleOctopus();
+  }
+});
+octopusButton.addEventListener("click", tickleOctopus);
+
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const note = document.querySelector(".octopus-note");
+  const revealThreshold = 0.45;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= revealThreshold) {
+      note.classList.add("ink-revealed");
+      octopusButton.classList.remove("octopus-tickled");
+      octopusButton.classList.add("octopus-intro");
+      observer.disconnect();
+    }
+  }, { threshold: revealThreshold });
+
+  note.classList.add("ink-ready");
+  observer.observe(note);
+}
 
 skillMotion.addEventListener("click", () => {
   const paused = skillCloud.classList.toggle("motion-paused");
