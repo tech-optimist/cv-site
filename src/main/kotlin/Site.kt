@@ -99,12 +99,19 @@ private fun page(analytics: String) = """
         </section>
 
         <section id="skills" class="section" aria-labelledby="skills-title">
-          <h2 id="skills-title">Skills</h2>
-          <dl class="skills">
-            ${skills.entries.joinToString("\n") { (label, items) ->
-                "<div><dt>${label.html()}</dt><dd>${items.html()}</dd></div>"
-            }}
-          </dl>
+          <div class="section-heading">
+            <h2 id="skills-title">Skills</h2>
+            <button class="text-button" id="toggle-skills-motion" type="button" hidden>Pause motion</button>
+          </div>
+          <ul class="skill-cloud" id="skill-cloud" role="list" aria-label="Technical skills">
+            ${skills.mapIndexed { index, skill -> skillTag(skill, index) }.joinToString("\n")}
+          </ul>
+          <div class="skill-languages">
+            <h3>Languages</h3>
+            <ul role="list">
+              ${languages.joinToString("\n") { "<li>${it.html()}</li>" }}
+            </ul>
+          </div>
         </section>
 
         <section class="section" aria-labelledby="credentials-title">
@@ -164,6 +171,13 @@ private fun nameLine(text: String, startIndex: Int): String {
         """<span class="$styleClass" style="--letter-index: ${startIndex + index}">${letter.toString().html()}</span>"""
     }.joinToString("")
     return """<span class="name-line" aria-hidden="true">$letters</span>"""
+}
+
+private fun skillTag(skill: Skill, index: Int): String {
+    val icon = skill.logo?.let {
+        """<img src="skills/${it.html()}.png" alt="" width="22" height="22" loading="lazy">"""
+    }.orEmpty()
+    return """<li class="skill-tag" style="--skill-index: $index">$icon<span>${skill.label.html()}</span></li>"""
 }
 
 private fun positionCard(position: Position) = """

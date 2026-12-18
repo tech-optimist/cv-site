@@ -1,18 +1,27 @@
 const nameReplay = document.querySelector(".name-replay");
+const skillCloud = document.querySelector("#skill-cloud");
+const skillMotion = document.querySelector("#toggle-skills-motion");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function updateNameReplay() {
+function updateMotionControls() {
   nameReplay.disabled = reducedMotion.matches;
+  skillMotion.hidden = reducedMotion.matches;
 }
 
-updateNameReplay();
-reducedMotion.addEventListener("change", updateNameReplay);
+updateMotionControls();
+reducedMotion.addEventListener("change", updateMotionControls);
 nameReplay.addEventListener("click", () => {
   nameReplay.classList.remove("name-animated");
   // Resolve the removed animation before applying it again.
   void nameReplay.offsetWidth;
   nameReplay.classList.add("name-animated");
 });
+
+skillMotion.addEventListener("click", () => {
+  const paused = skillCloud.classList.toggle("motion-paused");
+  skillMotion.textContent = paused ? "Resume motion" : "Pause motion";
+});
+skillCloud.classList.add("motion-ready");
 
 const positions = [...document.querySelectorAll(".position")];
 const togglePositions = document.querySelector("#toggle-positions");
