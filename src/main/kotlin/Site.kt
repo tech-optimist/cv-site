@@ -7,12 +7,7 @@ private data class DemoCase(val label: String, val name: String, val explanation
 
 private val demoCases = listOf(
     DemoCase(
-        "Transfer callback",
-        "shouldCallBackBeforeIFileTheBug()",
-        "The transfer callback arrived just as I was about to hit Submit in Jira.",
-    ),
-    DemoCase(
-        "Payment flow",
+        "UI regression",
         "shouldProcessPaymentsOnTheClientsMachine()",
         "A payment fails in the test environment.<br><strong>Developer:</strong> It works on my machine.<br><strong>QA:</strong> We can’t ship your machine to the customer.",
     ),
@@ -20,6 +15,11 @@ private val demoCases = listOf(
         "API regression",
         "shouldRunApiRegressionInGitLab()",
         "All green. Did any tests run?",
+    ),
+    DemoCase(
+        "Backend regression",
+        "shouldCallBackBeforeIFileTheBug()",
+        "I was one click away from reporting a bug in Jira when the transfer callback arrived.",
     ),
 )
 
@@ -72,7 +72,9 @@ private fun page(analytics: String) = """
         <section class="hero" aria-labelledby="name">
           <div class="hero-copy">
             <p class="role">QA Automation Engineer <span>·</span> Backend &amp; API</p>
-            <h1 id="name">Andrey<br>Stalitsyn<span>.</span></h1>
+            <h1 id="name" aria-label="${name.html()}">
+              <button class="name-replay name-animated" type="button" aria-label="Replay name animation" disabled>${animatedName()}</button>
+            </h1>
             <p class="intro">${profile.html()}</p>
             <a class="download" href="$pdf" download data-umami-event="download_cv">Download CV <span>PDF ↓</span></a>
           </div>
@@ -114,22 +116,30 @@ private fun page(analytics: String) = """
           </ul>
         </section>
 
-        <section class="section" aria-label="Demo test run">
-          <details class="demo">
-            <summary>
-              <strong>Demo test run</strong>
-              <span class="pass-status">${demoCases.size} passed · 0 failed</span>
-              <span class="expand-mark" aria-hidden="true"></span>
-              <span class="demo-results" aria-hidden="true">
-                ${demoCases.joinToString("\n") { check ->
-                    """<span class="demo-result"><span class="result-check">✓</span>${check.label.html()}</span>"""
-                }}
-              </span>
-            </summary>
-            <div class="demo-cases">
-              ${demoCases.joinToString("\n") { demoCheck(it) }}
+        <section id="test-run" class="section" aria-labelledby="test-run-title">
+          <div class="demo">
+            <div class="demo-header">
+              <h2 id="test-run-title">Test Run</h2>
+              <p class="run-status" role="status">Passed <span id="passed-count">0</span> · Failed 0</p>
+              <button class="run-button" id="run-tests" type="button" hidden>Run</button>
             </div>
-          </details>
+            <ul class="demo-results">
+                ${demoCases.joinToString("\n") { check ->
+                    """
+                    <li class="demo-result" data-state="pending">
+                      <span class="result-indicator" aria-hidden="true"></span>
+                      <span>${check.label.html()}<small class="result-state">Pending</small></span>
+                    </li>
+                    """.trimIndent()
+                }}
+            </ul>
+            <details class="demo-details">
+              <summary>Test details <span class="expand-mark" aria-hidden="true"></span></summary>
+              <div class="demo-cases">
+                ${demoCases.joinToString("\n") { demoCheck(it) }}
+              </div>
+            </details>
+          </div>
         </section>
 
         <section id="contact" class="section contact" aria-labelledby="contact-title">
@@ -142,6 +152,19 @@ private fun page(analytics: String) = """
     </body>
     </html>
 """.trimIndent() + "\n"
+
+private fun animatedName(): String {
+    val (firstName, lastName) = name.split(' ', limit = 2)
+    return nameLine(firstName, 0) + nameLine("$lastName.", firstName.length)
+}
+
+private fun nameLine(text: String, startIndex: Int): String {
+    val letters = text.mapIndexed { index, letter ->
+        val styleClass = if (letter == '.') "name-letter name-period" else "name-letter"
+        """<span class="$styleClass" style="--letter-index: ${startIndex + index}">${letter.toString().html()}</span>"""
+    }.joinToString("")
+    return """<span class="name-line" aria-hidden="true">$letters</span>"""
+}
 
 private fun positionCard(position: Position) = """
     <details class="position" data-position="${position.id.html()}">
@@ -165,7 +188,7 @@ private fun positionCard(position: Position) = """
 
 private fun demoCheck(check: DemoCase) = """
     <details class="demo-case">
-      <summary><span class="check" aria-label="Passed">✓</span><code>${check.name.html()}</code><span class="expand-mark" aria-hidden="true"></span></summary>
+      <summary><code>${check.name.html()}</code><span class="expand-mark" aria-hidden="true"></span></summary>
       <p>${check.explanationHtml}</p>
     </details>
 """.trimIndent()
