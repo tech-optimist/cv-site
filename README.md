@@ -6,7 +6,7 @@ I built this résumé in Kotlin, the same language I use for automation at work.
 
 ### A green test run
 
-The demo test run covers transfer callbacks, payment failures and API regression in GitLab CI. One of the checks, `shouldProcessPaymentsOnTheClientsMachine()`, comes with a familiar exchange.
+Press **Run** in the site's **Test Run** section to watch the simulated UI, API and backend regression checks go green. Open `shouldProcessPaymentsOnTheClientsMachine()` for a familiar exchange.
 
 > “It works on my machine.”
 >
