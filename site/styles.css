@@ -360,6 +360,8 @@ details[open] > summary > .expand-mark::after { content: "−"; }
 #octopus { padding-block: clamp(.5rem, 1vw, .75rem); }
 .octopus-note {
   --quote-size: clamp(1.35rem, 4.2vw, 2.2rem);
+  --foil-duration: .34s;
+  --quote-fade-duration: .2s;
   position: relative;
 }
 .octopus-content {
@@ -517,10 +519,20 @@ details[open] > summary > .expand-mark::after { content: "−"; }
 @media (prefers-reduced-motion: no-preference) {
   .octopus-note[data-spoiler="open"]::after {
     pointer-events: none;
-    animation: octopus-foil-scratch .34s ease-out both;
+    animation: octopus-foil-scratch var(--foil-duration) ease-out both;
     content: "";
   }
-  .octopus-note[data-spoiler="open"] .octopus-content { transition: opacity .2s ease-out; }
+  .octopus-spoiler-activated[data-spoiler="closed"] .octopus-spoiler {
+    animation: octopus-foil-scratch var(--foil-duration) ease-out reverse;
+  }
+  .octopus-note[data-spoiler="open"] .octopus-content {
+    transition: opacity var(--quote-fade-duration) ease-out;
+  }
+  .octopus-spoiler-activated[data-spoiler="closed"] .octopus-content {
+    transition:
+      opacity var(--quote-fade-duration) ease-in calc(var(--foil-duration) - var(--quote-fade-duration)),
+      visibility 0s var(--foil-duration);
+  }
   .octopus-note[data-spoiler="open"] .octopus-button:not(.octopus-tickled) .octopus {
     animation: octopus-intro .65s ease-out;
   }

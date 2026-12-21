@@ -50,6 +50,7 @@ function showOctopusNote() {
 
   octopusButton.classList.remove("octopus-tickled");
   const spoilerHadFocus = document.activeElement === octopusSpoiler;
+  octopusContent.inert = false;
   octopusNote.dataset.spoiler = "open";
   if (spoilerHadFocus) {
     const focusTarget = octopusButton.disabled ? octopusContent.querySelector(".octopus-quote") : octopusButton;
@@ -69,6 +70,8 @@ function hideOctopusNote() {
   if (octopusNote.dataset.spoiler !== "open") return;
 
   const focusWasInContent = octopusContent.contains(document.activeElement);
+  octopusContent.inert = true;
+  octopusNote.classList.add("octopus-spoiler-activated");
   octopusNote.dataset.spoiler = "closed";
   if (focusWasInContent) {
     octopusSpoiler.focus({ preventScroll: true });
