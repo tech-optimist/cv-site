@@ -84,10 +84,22 @@ internal val skills = listOf(
 
 internal val languages = listOf("Russian (native)", "English (B2)", "Portuguese (elementary)")
 
-internal data class Credential(val title: String, val description: String, val dates: String)
+internal data class Credential(
+    val title: String,
+    val description: String,
+    val dates: String,
+    val verificationUrl: String? = null,
+    val previewImage: String? = null,
+)
 
 internal val credentials = listOf(
-    Credential("ISTQB® Certified Tester – Foundation Level", "Certificate ID 95666", "Dec 2022"),
+    Credential(
+        "ISTQB® Certified Tester – Foundation Level",
+        "Certificate ID 95666",
+        "Dec 2022",
+        verificationUrl = "https://www.gasq.org/en/successful-candidates-register/458a616fc877fee5402ebb0a1fd25173-andrei-stalitsyn",
+        previewImage = "certificate-95666",
+    ),
     Credential("Software Tester Program – Software-testing.ru", "Test design, SQL, API testing and basic automation", "May – Sep 2021"),
     Credential("Far Eastern Academy for Public Service", "Specialist degree (Manager), State and Municipal Administration", "Sep 2006 – Jul 2011"),
 )

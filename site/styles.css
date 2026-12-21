@@ -253,6 +253,28 @@ details[open] > summary > .expand-mark::after { content: "−"; }
 .contact dd, .credentials p { color: var(--muted); }
 .credentials { list-style: none; margin: 0; padding: 0; }
 .credentials li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.25rem; }
+.credential-description { display: flex; align-items: center; gap: .65rem; }
+.credential-preview {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  cursor: zoom-in;
+}
+.credential-preview img { display: block; width: auto; height: 2.75rem; border-radius: inherit; }
+.certificate-viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: var(--terminal);
+}
+.certificate-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: .75rem; }
+.certificate-viewer form { justify-self: end; }
+.certificate-viewer img { width: 100%; height: 100%; object-fit: contain; }
+body:has(.certificate-viewer[open]) { overflow: hidden; }
 
 .demo {
   padding: 1.2rem 1.25rem .4rem;
