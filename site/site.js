@@ -38,11 +38,12 @@ octopusButton.addEventListener("pointerenter", (event) => {
 });
 octopusButton.addEventListener("click", () => {
   tickleOctopus();
+  restartOctopusTimer();
   window.umami?.track("tickle_octopus", { interaction: "activate" });
 });
 
-let octopusTimer = null;
-let octopusHovered = false;
+let octopusTimer;
+let octopusPointerArea = "outside";
 
 function showOctopusNote() {
   if (octopusNote.dataset.spoiler !== "closed") return;
@@ -55,20 +56,39 @@ function showOctopusNote() {
     focusTarget.focus({ preventScroll: true });
   }
 
-  octopusTimer = setTimeout(() => {
-    octopusTimer = null;
-    hideOctopusNote();
-  }, 4000);
+  octopusPointerArea = "outside";
+  restartOctopusTimer();
+}
+
+function restartOctopusTimer() {
+  clearTimeout(octopusTimer);
+  octopusTimer = setTimeout(hideOctopusNote, 4000);
 }
 
 function hideOctopusNote() {
-  if (octopusTimer !== null || octopusHovered || octopusNote.dataset.spoiler !== "open") return;
+  if (octopusNote.dataset.spoiler !== "open") return;
 
   const focusWasInContent = octopusContent.contains(document.activeElement);
   octopusNote.dataset.spoiler = "closed";
   if (focusWasInContent) {
     octopusSpoiler.focus({ preventScroll: true });
   }
+}
+
+function updateOctopusPointerArea(area) {
+  if (area === octopusPointerArea && area !== "octopus") return;
+
+  octopusPointerArea = area;
+  if (area === "quote") {
+    clearTimeout(octopusTimer);
+  } else {
+    restartOctopusTimer();
+  }
+}
+
+function isPointerOver(element, { clientX, clientY }) {
+  const { left, right, top, bottom } = element.getBoundingClientRect();
+  return clientX >= left && clientX < right && clientY >= top && clientY < bottom;
 }
 
 octopusSpoiler.addEventListener("pointermove", (event) => {
@@ -82,16 +102,18 @@ octopusSpoiler.hidden = false;
 octopusNote.addEventListener("pointermove", (event) => {
   if (event.pointerType !== "mouse" || octopusNote.dataset.spoiler !== "open") return;
 
-  const { left, right, top, bottom } = octopusButton.getBoundingClientRect();
-  const { clientX, clientY } = event;
-  octopusHovered = clientX >= left && clientX < right && clientY >= top && clientY < bottom;
-  hideOctopusNote();
+  let area = "outside";
+  if (isPointerOver(octopusButton, event)) {
+    area = "octopus";
+  } else if (isPointerOver(octopusNote, event)) {
+    area = "quote";
+  }
+  updateOctopusPointerArea(area);
 });
 octopusNote.addEventListener("pointerleave", (event) => {
-  if (event.pointerType !== "mouse") return;
-
-  octopusHovered = false;
-  hideOctopusNote();
+  if (event.pointerType === "mouse" && octopusNote.dataset.spoiler === "open") {
+    updateOctopusPointerArea("outside");
+  }
 });
 
 skillMotion.addEventListener("click", () => {
