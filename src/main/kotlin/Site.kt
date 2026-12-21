@@ -150,9 +150,9 @@ private fun page(analytics: String) = """
         </section>
 
         <aside id="octopus" class="section" aria-label="Quote">
-          <div class="octopus-note">
-            <div class="octopus-content">
-              <blockquote class="octopus-quote">
+          <div class="octopus-note" data-spoiler="closed">
+            <div id="octopus-content" class="octopus-content">
+              <blockquote class="octopus-quote" tabindex="-1">
                 <p>“Becoming <em>octopus-shaped</em>”</p>
               </blockquote>
               <button class="octopus-button" type="button" aria-label="Tickle the octopus" disabled>
@@ -166,7 +166,7 @@ private fun page(analytics: String) = """
                 </span>
               </button>
             </div>
-            <button class="octopus-ink" type="button" aria-label="Clear the ink and show the quote"></button>
+            <button class="octopus-spoiler" type="button" aria-label="Reveal quote" aria-controls="octopus-content" hidden></button>
           </div>
         </aside>
 

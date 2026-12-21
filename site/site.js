@@ -1,7 +1,8 @@
 const nameReplay = document.querySelector(".name-replay");
 const octopusNote = document.querySelector(".octopus-note");
+const octopusContent = document.querySelector("#octopus-content");
 const octopusButton = document.querySelector(".octopus-button");
-const octopusInk = document.querySelector(".octopus-ink");
+const octopusSpoiler = document.querySelector(".octopus-spoiler");
 const skillCloud = document.querySelector("#skill-cloud");
 const skillMotion = document.querySelector("#toggle-skills-motion");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -40,56 +41,33 @@ octopusButton.addEventListener("click", () => {
   window.umami?.track("tickle_octopus", { interaction: "activate" });
 });
 
-let octopusTimer;
-const revealThreshold = 0.45;
-const octopusObserver = "IntersectionObserver" in window
-  ? new IntersectionObserver(([entry]) => {
-    if (octopusNote.dataset.state === "waiting" && entry.intersectionRatio >= revealThreshold) {
-      octopusObserver.disconnect();
-      showOctopusNote();
-    }
-  }, { threshold: revealThreshold })
-  : null;
-
 function showOctopusNote() {
+  if (octopusNote.dataset.spoiler !== "closed") return;
+
   octopusButton.classList.remove("octopus-tickled");
-  octopusNote.dataset.state = "visible";
-  if (document.activeElement === octopusInk) {
-    octopusButton.focus({ preventScroll: true });
+  const spoilerHadFocus = document.activeElement === octopusSpoiler;
+  octopusNote.dataset.spoiler = "open";
+  if (spoilerHadFocus) {
+    const focusTarget = octopusButton.disabled ? octopusContent.querySelector(".octopus-quote") : octopusButton;
+    focusTarget.focus({ preventScroll: true });
   }
 
-  octopusTimer = setTimeout(() => {
-    octopusNote.dataset.state = "inked";
-    if (document.activeElement === octopusButton) {
-      octopusInk.focus({ preventScroll: true });
+  setTimeout(() => {
+    const focusWasInContent = octopusContent.contains(document.activeElement);
+    octopusNote.dataset.spoiler = "closed";
+    if (focusWasInContent) {
+      octopusSpoiler.focus({ preventScroll: true });
     }
   }, 4000);
 }
 
-function clearOctopusInk() {
-  if (octopusNote.dataset.state === "inked") {
+octopusSpoiler.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "mouse") {
     showOctopusNote();
   }
-}
-
-function updateOctopusMotion() {
-  clearTimeout(octopusTimer);
-  octopusObserver?.disconnect();
-  delete octopusNote.dataset.state;
-  if (!reducedMotion.matches && octopusObserver) {
-    octopusNote.dataset.state = "waiting";
-    octopusObserver.observe(octopusNote);
-  }
-}
-
-octopusInk.addEventListener("pointermove", (event) => {
-  if (event.pointerType === "mouse") {
-    clearOctopusInk();
-  }
 });
-octopusInk.addEventListener("click", clearOctopusInk);
-reducedMotion.addEventListener("change", updateOctopusMotion);
-updateOctopusMotion();
+octopusSpoiler.addEventListener("click", showOctopusNote);
+octopusSpoiler.hidden = false;
 
 skillMotion.addEventListener("click", () => {
   const paused = skillCloud.classList.toggle("motion-paused");
