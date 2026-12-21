@@ -432,6 +432,7 @@ details[open] > summary > .expand-mark::after { content: "−"; }
   -webkit-tap-highlight-color: transparent;
 }
 .octopus-button:enabled { cursor: pointer; }
+.octopus-button:disabled { pointer-events: none; }
 .octopus {
   position: relative;
   display: block;

@@ -41,6 +41,9 @@ octopusButton.addEventListener("click", () => {
   window.umami?.track("tickle_octopus", { interaction: "activate" });
 });
 
+let octopusTimer = null;
+let octopusHovered = false;
+
 function showOctopusNote() {
   if (octopusNote.dataset.spoiler !== "closed") return;
 
@@ -52,13 +55,20 @@ function showOctopusNote() {
     focusTarget.focus({ preventScroll: true });
   }
 
-  setTimeout(() => {
-    const focusWasInContent = octopusContent.contains(document.activeElement);
-    octopusNote.dataset.spoiler = "closed";
-    if (focusWasInContent) {
-      octopusSpoiler.focus({ preventScroll: true });
-    }
+  octopusTimer = setTimeout(() => {
+    octopusTimer = null;
+    hideOctopusNote();
   }, 4000);
+}
+
+function hideOctopusNote() {
+  if (octopusTimer !== null || octopusHovered || octopusNote.dataset.spoiler !== "open") return;
+
+  const focusWasInContent = octopusContent.contains(document.activeElement);
+  octopusNote.dataset.spoiler = "closed";
+  if (focusWasInContent) {
+    octopusSpoiler.focus({ preventScroll: true });
+  }
 }
 
 octopusSpoiler.addEventListener("pointermove", (event) => {
@@ -68,6 +78,21 @@ octopusSpoiler.addEventListener("pointermove", (event) => {
 });
 octopusSpoiler.addEventListener("click", showOctopusNote);
 octopusSpoiler.hidden = false;
+
+octopusNote.addEventListener("pointermove", (event) => {
+  if (event.pointerType !== "mouse" || octopusNote.dataset.spoiler !== "open") return;
+
+  const { left, right, top, bottom } = octopusButton.getBoundingClientRect();
+  const { clientX, clientY } = event;
+  octopusHovered = clientX >= left && clientX < right && clientY >= top && clientY < bottom;
+  hideOctopusNote();
+});
+octopusNote.addEventListener("pointerleave", (event) => {
+  if (event.pointerType !== "mouse") return;
+
+  octopusHovered = false;
+  hideOctopusNote();
+});
 
 skillMotion.addEventListener("click", () => {
   const paused = skillCloud.classList.toggle("motion-paused");
