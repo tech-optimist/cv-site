@@ -182,6 +182,11 @@ for (const testCase of testDetails.querySelectorAll(".demo-case")) {
   });
 }
 
+document.querySelectorAll(".credential-preview").forEach((button) => {
+  const viewer = button.nextElementSibling;
+  button.addEventListener("click", () => viewer.showModal());
+});
+
 function setRunState(result, state) {
   result.dataset.state = state.toLowerCase();
   result.querySelector(".result-state").textContent = state;

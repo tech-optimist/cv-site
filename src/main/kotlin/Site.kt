@@ -118,7 +118,22 @@ private fun page(analytics: String) = """
           <h2 id="credentials-title">Education &amp; certification</h2>
           <ul class="credentials">
             ${credentials.joinToString("\n") {
-                """<li><div><strong>${it.title.html()}</strong><p>${it.description.html()}</p></div><span class="date">${it.dates.html()}</span></li>"""
+                val description = it.description.html()
+                val descriptionHtml = it.verificationUrl?.let { url ->
+                    """<a href="${url.html()}">$description</a>"""
+                } ?: description
+                val preview = it.previewImage?.html()?.let { image ->
+                    """
+                    <button class="credential-preview" type="button" aria-label="View $description" aria-haspopup="dialog">
+                      <img src="$image-thumb.webp" alt="" loading="lazy">
+                    </button>
+                    <dialog class="certificate-viewer" aria-label="$description">
+                      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+                      <img src="$image.webp" alt="$description" loading="lazy">
+                    </dialog>
+                    """
+                }.orEmpty()
+                """<li><div><strong>${it.title.html()}</strong><div class="credential-description"><p>$descriptionHtml</p>$preview</div></div><span class="date">${it.dates.html()}</span></li>"""
             }}
           </ul>
         </section>
