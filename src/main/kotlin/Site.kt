@@ -150,20 +150,23 @@ private fun page(analytics: String) = """
         </section>
 
         <aside id="octopus" class="section" aria-label="Quote">
-          <div class="octopus-note">
-            <blockquote class="octopus-quote">
-              <p>“Becoming <em>octopus-shaped</em>”</p>
-            </blockquote>
-            <button class="octopus-button" type="button" aria-label="Tickle the octopus" disabled>
-              <span class="octopus" aria-hidden="true">
-                ${List(8) { """<span class="octopus-arm" style="--arm-index: $it"></span>""" }.joinToString("\n")}
-                <span class="octopus-body">
-                  <span class="octopus-eye"></span><span class="octopus-eye"></span>
-                  <span class="octopus-cheek"></span><span class="octopus-cheek"></span>
-                  <span class="octopus-smile"></span>
+          <div class="octopus-note" data-spoiler="closed">
+            <div id="octopus-content" class="octopus-content">
+              <blockquote class="octopus-quote" tabindex="-1">
+                <p>“Becoming <em>octopus-shaped</em>”</p>
+              </blockquote>
+              <button class="octopus-button" type="button" aria-label="Tickle the octopus" disabled>
+                <span class="octopus" aria-hidden="true">
+                  ${List(8) { """<span class="octopus-arm" style="--arm-index: $it"></span>""" }.joinToString("\n")}
+                  <span class="octopus-body">
+                    <span class="octopus-eye"></span><span class="octopus-eye"></span>
+                    <span class="octopus-cheek"></span><span class="octopus-cheek"></span>
+                    <span class="octopus-smile"></span>
+                  </span>
                 </span>
-              </span>
-            </button>
+              </button>
+            </div>
+            <button class="octopus-spoiler" type="button" aria-label="Reveal quote" aria-controls="octopus-content" hidden></button>
           </div>
         </aside>
 
