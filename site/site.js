@@ -1,3 +1,4 @@
+const siteHeader = document.querySelector(".site-header");
 const nameReplay = document.querySelector(".name-replay");
 const octopusNote = document.querySelector(".octopus-note");
 const octopusContent = document.querySelector("#octopus-content");
@@ -6,6 +7,16 @@ const octopusSpoiler = document.querySelector(".octopus-spoiler");
 const skillCloud = document.querySelector("#skill-cloud");
 const skillMotion = document.querySelector("#toggle-skills-motion");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function updateHeaderHeight() {
+  const { height } = siteHeader.getBoundingClientRect();
+  document.documentElement.style.setProperty("--site-header-height", `${height}px`);
+}
+
+updateHeaderHeight();
+if ("ResizeObserver" in window) {
+  new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+}
 
 function updateMotionControls() {
   nameReplay.disabled = reducedMotion.matches;
