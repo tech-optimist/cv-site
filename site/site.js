@@ -1,4 +1,5 @@
 const siteHeader = document.querySelector(".site-header");
+const scrollProgress = siteHeader.querySelector(".scroll-progress");
 const nameReplay = document.querySelector(".name-replay");
 const octopusNote = document.querySelector(".octopus-note");
 const octopusContent = document.querySelector("#octopus-content");
@@ -16,6 +17,30 @@ function updateHeaderHeight() {
 updateHeaderHeight();
 if ("ResizeObserver" in window) {
   new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+}
+
+let scrollProgressFrame = 0;
+
+function updateScrollProgress() {
+  scrollProgressFrame = 0;
+  const page = document.scrollingElement;
+  const scrollRange = page.scrollHeight - page.clientHeight;
+  scrollProgress.hidden = scrollRange <= 0;
+  scrollProgress.value = scrollRange > 0 ? Math.max(0, Math.min(1, page.scrollTop / scrollRange)) : 0;
+}
+
+function scheduleScrollProgressUpdate() {
+  if (!scrollProgressFrame) {
+    scrollProgressFrame = requestAnimationFrame(updateScrollProgress);
+  }
+}
+
+updateScrollProgress();
+window.addEventListener("scroll", scheduleScrollProgressUpdate, { passive: true });
+window.addEventListener("resize", scheduleScrollProgressUpdate);
+window.addEventListener("pageshow", scheduleScrollProgressUpdate);
+if ("ResizeObserver" in window) {
+  new ResizeObserver(scheduleScrollProgressUpdate).observe(document.body);
 }
 
 function updateMotionControls() {

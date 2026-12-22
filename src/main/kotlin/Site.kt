@@ -67,6 +67,7 @@ private fun page(analytics: String) = """
             <a href="#contact">Contact</a>
           </nav>
         </div>
+        <progress class="scroll-progress" aria-label="Page scroll progress" max="1" value="0" hidden></progress>
       </header>
       <main id="content" class="frame">
         <section class="hero" aria-labelledby="name">
