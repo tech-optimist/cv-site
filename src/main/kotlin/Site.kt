@@ -84,7 +84,7 @@ private fun page(analytics: String) = """
               <dt>Based in</dt><dd>Rio de Janeiro, Brazil</dd>
               <dt>Mobility</dt><dd>Open to relocation</dd>
               <dt>Certification</dt><dd>ISTQB® CTFL</dd>
-              <dt>Also open to</dt><dd>AI-enabled engineering manager roles</dd>
+              <dt>Also open to</dt><dd>AI Automation Engineer and AI-enabled Engineering Manager roles</dd>
             </dl>
           </aside>
         </section>
