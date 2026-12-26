@@ -62,7 +62,7 @@ Record completed work, material decisions, verification evidence and unresolved 
 
 ## Phase 4 — Improve the development workflow
 
-**Status:** Implementation complete; pull-request verification and deployment pending
+**Status:** Complete
 
 ### Decisions and completed work
 
@@ -71,6 +71,20 @@ Record completed work, material decisions, verification evidence and unresolved 
 - Enabled Gradle caching in both verification and publishing with `actions/setup-java@v5` while retaining JDK 21.
 - Updated the roadmap to continue the development cycle with an owner-selected feature after this phase.
 
-### Outstanding work
+### Verification
 
-- Verify the updated PR workflow on a cold and restored cache and confirm the publishing workflow after merge. Record the results in the PR.
+- [Pull request #10](https://github.com/tech-optimist/cv-site/pull/10): the [cold-cache CI run](https://github.com/tech-optimist/cv-site/actions/runs/51963012942/attempts/1) generated the site in 34 seconds, passed both smoke tests and saved both Gradle caches. The [warm-cache CI run](https://github.com/tech-optimist/cv-site/actions/runs/51963012942/attempts/2) restored both caches, generated the site in 13 seconds and passed both smoke tests.
+- PR #10 was merged. The [GitHub Pages deployment](https://github.com/tech-optimist/cv-site/actions/runs/51963565233) succeeded, saved the Gradle caches on `main` and verified HTTP 200 for the production homepage and assets, which matched the repository.
+
+## Update the downloadable CV — 2026-12-26
+
+### Decisions and completed work
+
+- Replaced `site/Andrey_Stalitsyn_CV_QA_2026.pdf` with the owner-supplied PDF (406,910 bytes). The existing Download CV link uses this filename.
+
+### Verification
+
+- Acceptance criteria: the generated site serves the supplied PDF through the existing download link, and the desktop and mobile smoke checks pass.
+- `./gradlew --no-daemon --offline generateSite` passed using the installed JDK 21 and existing Gradle cache. The generated PDF matches the supplied file byte-for-byte, and the generated HTML links to it.
+- `npm test` with Node.js 22 and the cached Chromium browser passed both desktop and mobile smoke checks, including HTTP 200 and the PDF header at the download URL.
+- PR verification and production deployment evidence will be recorded in the PR.
