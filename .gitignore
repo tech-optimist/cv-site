@@ -2,6 +2,9 @@
 .kotlin/
 .idea/
 .openidea/
-build/
+/build/
 *.iml
 .DS_Store
+node_modules/
+test-results/
+playwright-report/
