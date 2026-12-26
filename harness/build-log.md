@@ -21,7 +21,7 @@ Record completed work, material decisions, verification evidence and unresolved 
 
 ## Phase 2 — Establish repeatable verification
 
-**Status:** In progress — awaiting pull-request verification
+**Status:** Pull-request verification passed; deployment verification pending
 
 ### Decisions and completed work
 
@@ -38,8 +38,8 @@ Record completed work, material decisions, verification evidence and unresolved 
 - `npx playwright test --list`: discovered two tests, one per viewport project.
 - `npm test`: Chromium could not launch locally because the macOS sandbox denied Mach-port access. Neither test reached its assertions.
 - `git diff --check`: passed for tracked changes before staging.
+- [Pull request #8](https://github.com/tech-optimist/cv-site/pull/8): the [first CI attempt](https://github.com/tech-optimist/cv-site/actions/runs/51957593477/attempts/1) failed during dependency resolution with Maven Central HTTP 429. The [second attempt](https://github.com/tech-optimist/cv-site/actions/runs/51957593477/attempts/2) passed site generation and both Playwright tests (desktop and mobile, 2 passed).
 
 ### Outstanding work
 
-- Confirm the pull-request workflow and both smoke tests pass in GitHub Actions.
 - Confirm the existing publishing workflow on the next deployment.
