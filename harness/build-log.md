@@ -43,7 +43,7 @@ Record completed work, material decisions, verification evidence and unresolved 
 
 ## Phase 3 — Add the site favicon
 
-**Status:** Implementation complete; pull-request verification pending
+**Status:** Pull-request verification passed; owner review and deployment pending
 
 ### Decisions and completed work
 
@@ -57,8 +57,8 @@ Record completed work, material decisions, verification evidence and unresolved 
 - The generated HTML contains the favicon link. The generated ICO, source asset and supplied file are byte-identical.
 - Playwright discovered both viewport projects. The browser checks will run in GitHub Actions as agreed in Phase 2.
 - Reviewed the source and test diff and checked whitespace. The relative URL supports the existing static-site deployment structure.
+- [Pull request #9](https://github.com/tech-optimist/cv-site/pull/9): the [GitHub Actions run](https://github.com/tech-optimist/cv-site/actions/runs/51961572206) passed site generation and both Playwright smoke tests, including favicon verification (2 passed).
 
 ### Outstanding work
 
-- Verify both smoke tests in the feature pull request.
 - Obtain owner review, merge the change and verify the published favicon.
