@@ -74,5 +74,9 @@ Acceptance criteria:
 ## Scope and decisions
 
 - Retain the existing static site architecture and publishing process.
-- The first feature for Phase 3 and the exact automated checks for Phase 2 will be selected during their respective planning steps.
+- The initial smoke checks were established in Phase 2, and the favicon feature exercised the lifecycle in Phase 3.
 - Treat this roadmap as a living plan. Record actual progress and verification evidence separately as the workflow is established.
+
+## Ongoing development
+
+After Phase 4, select the next site improvement with the owner and apply the established requirements, planning, implementation, verification, review and deployment cycle. Use actual task outcomes to identify and prioritize further workflow improvements.
