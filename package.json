@@ -1,0 +1,13 @@
+{
+  "name": "cv-site-checks",
+  "private": true,
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
