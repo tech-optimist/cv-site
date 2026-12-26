@@ -52,6 +52,7 @@ private fun page(analytics: String) = """
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <meta name="description" content="Andrey Stalitsyn, QA Automation Engineer specializing in backend and API testing, Kotlin, and fintech payments.">
       <title>$name | $role</title>
+      <link rel="icon" type="image/x-icon" href="favicon.ico">
       <link rel="stylesheet" href="styles.css">
       $analytics
       <script defer src="site.js"></script>

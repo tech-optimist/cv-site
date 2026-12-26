@@ -21,7 +21,7 @@ Record completed work, material decisions, verification evidence and unresolved 
 
 ## Phase 2 — Establish repeatable verification
 
-**Status:** Pull-request verification passed; deployment verification pending
+**Status:** Complete
 
 ### Decisions and completed work
 
@@ -39,7 +39,26 @@ Record completed work, material decisions, verification evidence and unresolved 
 - `npm test`: Chromium could not launch locally because the macOS sandbox denied Mach-port access. Neither test reached its assertions.
 - `git diff --check`: passed for tracked changes before staging.
 - [Pull request #8](https://github.com/tech-optimist/cv-site/pull/8): the [first CI attempt](https://github.com/tech-optimist/cv-site/actions/runs/51957593477/attempts/1) failed during dependency resolution with Maven Central HTTP 429. The [second attempt](https://github.com/tech-optimist/cv-site/actions/runs/51957593477/attempts/2) passed site generation and both Playwright tests (desktop and mobile, 2 passed).
+- The final [pull-request verification](https://github.com/tech-optimist/cv-site/actions/runs/51958142376) passed after the build-log update. PR #8 was merged, and the [GitHub Pages deployment](https://github.com/tech-optimist/cv-site/actions/runs/51958488458) succeeded. The homepage, CSS, JavaScript and CV PDF returned HTTP 200. Navigation targets were present and the three assets matched the repository.
+
+## Phase 3 — Add the site favicon
+
+**Status:** Pull-request verification passed; owner review and deployment pending
+
+### Decisions and completed work
+
+- The owner selected adding the supplied ICO favicon as the first feature for exercising the workflow.
+- Created branch `add-favicon` and the [feature plan](build/phase-03-favicon.md).
+- Copied the original 16×16, 32×32 and 48×48 ICO to `site/favicon.ico`. Added a relative favicon link to the HTML generator and extended the desktop and mobile smoke checks to verify the link and the served ICO header.
+
+### Verification and review
+
+- Local site generation with JDK 21 passed using the installed Gradle dependency cache in offline mode. The initial temporary-cache attempts failed because dependencies and workspace metadata were missing.
+- The generated HTML contains the favicon link. The generated ICO, source asset and supplied file are byte-identical.
+- Playwright discovered both viewport projects. The browser checks will run in GitHub Actions as agreed in Phase 2.
+- Reviewed the source and test diff and checked whitespace. The relative URL supports the existing static-site deployment structure.
+- [Pull request #9](https://github.com/tech-optimist/cv-site/pull/9): the [GitHub Actions run](https://github.com/tech-optimist/cv-site/actions/runs/51961572206) passed site generation and both Playwright smoke tests, including favicon verification (2 passed).
 
 ### Outstanding work
 
-- Confirm the existing publishing workflow on the next deployment.
+- Obtain owner review, merge the change and verify the published favicon.

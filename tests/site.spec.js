@@ -16,6 +16,16 @@ test('CV loads and its essential interactions work', async ({ page, request }) =
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
+  await test.step('Verify the favicon', async () => {
+    const icon = page.locator('head link[rel="icon"]');
+    await expect(icon).toHaveAttribute('href', 'favicon.ico');
+    const response = await request.get('favicon.ico');
+    expect(response.ok()).toBe(true);
+    const bytes = await response.body();
+    expect(bytes.subarray(0, 4)).toEqual(Buffer.from([0, 0, 1, 0]));
+    expect(bytes.readUInt16LE(4)).toBeGreaterThan(0);
+  });
+
   await test.step('Verify navigation and CV download', async () => {
     const navigation = page.getByRole('navigation', { name: 'Main navigation' });
     for (const section of ['experience', 'skills', 'contact']) {
