@@ -18,7 +18,7 @@ This repository contains personal CV site. Kotlin (JDK 21) generates static HTML
 
 - Establish the expected behavior and acceptance criteria before implementing a feature. Clarify material ambiguities with the project owner.
 - Inspect the relevant source files before editing. Follow existing conventions and keep changes focused on the requested goal.
-- Use feature branches and pull requests for changes intended for publication. Summarize the changes, verification results and any unresolved issues in the PR.
+- Use feature branches and pull requests for changes intended for publication. Summarize the changes, acceptance criteria, verification results and any unresolved issues in the PR.
 - Review the diff and check for regressions before handing off a change. Merging into `main` triggers the publishing workflow.
 
 ## Implementation guidelines
@@ -37,6 +37,8 @@ Generate the site with JDK 21 and the Gradle wrapper:
 ./gradlew --no-daemon generateSite
 ```
 
+Select an installed JDK 21 and reuse the configured Gradle dependency cache. If the local environment blocks a check, record the limitation and use the pull-request workflow for verification.
+
 The assembled site is available at `build/site/index.html`. To inspect it locally, serve the generated directory:
 
 ```sh
@@ -53,7 +55,7 @@ npx playwright install chromium
 npm test
 ```
 
-The tests start a local server on port 8766 and run in Chromium at desktop and mobile viewport sizes. On Linux, install browser system dependencies with `npx playwright install --with-deps chromium`. The pull-request verification workflow runs the same build and smoke checks.
+The tests start a local server on port 8766 and run in Chromium at desktop and mobile viewport sizes. On Linux, install browser system dependencies with `npx playwright install --with-deps chromium`. The pull-request verification workflow runs the same build and smoke checks and is the primary environment for automated browser verification.
 
 - For code and asset changes, verify that site generation succeeds.
 - For interface changes, check the affected behavior on desktop and mobile viewport sizes, including keyboard interaction or reduced motion where relevant. Check for browser console errors.
@@ -64,4 +66,4 @@ The tests start a local server on port 8766 and run in Chromium at desktop and m
 
 After completing a task, identify any recurring difficulties with repository context, tools or verification. Propose focused improvements to the project instructions or development workflow based on observed problems.
 
-Use `PLANS.md` for the roadmap and `harness/build/` for active phase plans. Record material decisions, completed work, verification results and review findings in `harness/build-log.md`.
+Use `PLANS.md` for the roadmap and `harness/build/` for active phase plans. Keep plans proportionate to the task. Record material decisions, completed work and available verification evidence in `harness/build-log.md` as part of the planned changes. Record subsequent CI results, review findings and deployment evidence in the PR. Incorporate final outcomes and PR links into the build log during the next planned change.

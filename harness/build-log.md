@@ -1,6 +1,6 @@
 # Build log
 
-Record completed work, material decisions, verification evidence and unresolved review findings in chronological order. Update the log as work progresses and reference the relevant phase plan or pull request when available.
+Record completed work, material decisions, verification evidence and unresolved review findings in chronological order as part of planned changes. Use PR descriptions for evolving verification and deployment results, then incorporate final outcomes into the next planned log update.
 
 ## Phase 1 — Establish the AI-SDLC foundation
 
@@ -43,7 +43,7 @@ Record completed work, material decisions, verification evidence and unresolved 
 
 ## Phase 3 — Add the site favicon
 
-**Status:** Pull-request verification passed; owner review and deployment pending
+**Status:** Complete
 
 ### Decisions and completed work
 
@@ -58,7 +58,19 @@ Record completed work, material decisions, verification evidence and unresolved 
 - Playwright discovered both viewport projects. The browser checks will run in GitHub Actions as agreed in Phase 2.
 - Reviewed the source and test diff and checked whitespace. The relative URL supports the existing static-site deployment structure.
 - [Pull request #9](https://github.com/tech-optimist/cv-site/pull/9): the [GitHub Actions run](https://github.com/tech-optimist/cv-site/actions/runs/51961572206) passed site generation and both Playwright smoke tests, including favicon verification (2 passed).
+- The [final pull-request verification](https://github.com/tech-optimist/cv-site/actions/runs/51961807200) passed. The owner reviewed and merged the change, and the [GitHub Pages deployment](https://github.com/tech-optimist/cv-site/actions/runs/51962257687) succeeded. The published homepage and favicon returned HTTP 200, and the published ICO matched the supplied file byte-for-byte.
+
+## Phase 4 — Improve the development workflow
+
+**Status:** Implementation complete; pull-request verification and deployment pending
+
+### Decisions and completed work
+
+- Reviewed the CI evidence and the retrospective from PR #9. The [Phase 4 plan](build/phase-04-workflow-improvements.md) records the findings and verification criteria.
+- Updated `AGENTS.md` to capture live CI and deployment evidence in PR descriptions and consolidate final results into the build log during the next planned change. Documented the local JDK and Gradle cache convention and the role of CI for browser testing.
+- Enabled Gradle caching in both verification and publishing with `actions/setup-java@v5` while retaining JDK 21.
+- Updated the roadmap to continue the development cycle with an owner-selected feature after this phase.
 
 ### Outstanding work
 
-- Obtain owner review, merge the change and verify the published favicon.
+- Verify the updated PR workflow on a cold and restored cache and confirm the publishing workflow after merge. Record the results in the PR.
