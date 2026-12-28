@@ -68,6 +68,7 @@ internal val skills = listOf(
     Skill("Kafka", "apachekafka"),
     Skill("PostgreSQL", "postgresql"),
     Skill("MS SQL Server", "microsoftsqlserver"),
+    Skill("Playwright", "playwright"),
     Skill("Mocks"),
     Skill("Splunk", "splunk"),
     Skill("Grafana", "grafana"),

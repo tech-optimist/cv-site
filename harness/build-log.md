@@ -87,4 +87,18 @@ Record completed work, material decisions, verification evidence and unresolved 
 - Acceptance criteria: the generated site serves the supplied PDF through the existing download link, and the desktop and mobile smoke checks pass.
 - `./gradlew --no-daemon --offline generateSite` passed using the installed JDK 21 and existing Gradle cache. The generated PDF matches the supplied file byte-for-byte, and the generated HTML links to it.
 - `npm test` with Node.js 22 and the cached Chromium browser passed both desktop and mobile smoke checks, including HTTP 200 and the PDF header at the download URL.
-- PR verification and production deployment evidence will be recorded in the PR.
+- [Pull request #11](https://github.com/tech-optimist/cv-site/pull/11) passed [verification](https://github.com/tech-optimist/cv-site/actions/runs/51969404467) and was merged. The [GitHub Pages deployment](https://github.com/tech-optimist/cv-site/actions/runs/51969570406) succeeded.
+
+## Add Playwright to Skills — 2026-12-28
+
+### Decisions and completed work
+
+- Added Playwright as skill 13 of 25, between MS SQL Server and Mocks, to place it in the middle of the responsive cloud.
+- Rasterized the Devicon 2.18.0 Playwright logo as a transparent 72 × 72 PNG to match the existing skill assets and updated the artwork notice.
+
+### Verification
+
+- Site generation passed with JDK 21 and the existing Gradle cache in offline mode.
+- `npm ci`, Chromium installation and `npm test` passed with Node.js 22 (2 smoke tests passed). Both viewport projects served the Playwright icon with HTTP 200.
+- Checked screenshots and the rendered skill list at desktop and mobile viewport sizes. Playwright was the middle entry, the icon decoded at its original dimensions, reduced motion was respected and no browser console errors occurred.
+- `git diff --check` passed. The change uses the existing skill tag renderer and CSS.
