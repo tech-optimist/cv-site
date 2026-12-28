@@ -1,9 +1,9 @@
 Skills logos
 
 Devicon 2.18.0 supplies the Argo CD, Apache Kafka, Claude, Codex, Git, GitLab,
-Grafana, Jenkins, Jira, JUnit, Kotlin, Microsoft SQL Server, PostgreSQL,
-Postman, Python, pytest and Selenium artwork. Rasterized from the original
-artwork. https://github.com/devicons/devicon/tree/v2.18.0
+Grafana, Jenkins, Jira, JUnit, Kotlin, Microsoft SQL Server, Playwright,
+PostgreSQL, Postman, Python, pytest and Selenium artwork. Rasterized from the
+original artwork. https://github.com/devicons/devicon/tree/v2.18.0
 
 Splunk artwork from Simple Icons 16.41.0 (CC0-1.0).
 https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/splunk.svg
