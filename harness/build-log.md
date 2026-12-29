@@ -115,3 +115,9 @@ Record completed work, material decisions, verification evidence and unresolved 
 - Site generation passed with JDK 21 and the existing Gradle cache in offline mode. The generated HTML links to the PDF, which matches the supplied file byte-for-byte.
 - `npm ci` and `npm test` with Node.js 22 and cached Chromium passed (2 smoke tests). Actual Download CV clicks at desktop and mobile viewport sizes produced downloads identical to the supplied PDF.
 - `git diff --check` passed.
+- [Pull request #13](https://github.com/tech-optimist/cv-site/pull/13) passed [verification](https://github.com/tech-optimist/cv-site/actions/runs/52415542895) and was merged. The [GitHub Pages deployment](https://github.com/tech-optimist/cv-site/actions/runs/52415859776) succeeded. The published homepage and PDF returned HTTP 200, and the published PDF matched the supplied file byte-for-byte.
+
+## Limit build-log context — 2026-12-28
+
+- Added guidance to `AGENTS.md` to read only the latest relevant log entries and search earlier entries when historical context is needed.
+- Consolidated the previous CV update's CI and deployment results into the log. Verified the documentation diff and whitespace.
