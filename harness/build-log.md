@@ -102,3 +102,16 @@ Record completed work, material decisions, verification evidence and unresolved 
 - `npm ci`, Chromium installation and `npm test` passed with Node.js 22 (2 smoke tests passed). Both viewport projects served the Playwright icon with HTTP 200.
 - Checked screenshots and the rendered skill list at desktop and mobile viewport sizes. Playwright was the middle entry, the icon decoded at its original dimensions, reduced motion was respected and no browser console errors occurred.
 - `git diff --check` passed. The change uses the existing skill tag renderer and CSS.
+- [Pull request #12](https://github.com/tech-optimist/cv-site/pull/12) passed [verification](https://github.com/tech-optimist/cv-site/actions/runs/52305289804) and was merged. The [GitHub Pages deployment](https://github.com/tech-optimist/cv-site/actions/runs/52306218858) succeeded. The published homepage includes Playwright as the 13th skill, and the published icon matches the repository byte-for-byte.
+
+## Update the downloadable CV — 2026-12-28
+
+### Decisions and completed work
+
+- Replaced `site/Andrey_Stalitsyn_CV_QA_2026.pdf` with the owner's updated PDF (407,340 bytes). The existing Download CV link uses this filename.
+
+### Verification
+
+- Site generation passed with JDK 21 and the existing Gradle cache in offline mode. The generated HTML links to the PDF, which matches the supplied file byte-for-byte.
+- `npm ci` and `npm test` with Node.js 22 and cached Chromium passed (2 smoke tests). Actual Download CV clicks at desktop and mobile viewport sizes produced downloads identical to the supplied PDF.
+- `git diff --check` passed.
