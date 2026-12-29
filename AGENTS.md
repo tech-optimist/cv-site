@@ -67,3 +67,5 @@ The tests start a local server on port 8766 and run in Chromium at desktop and m
 After completing a task, identify any recurring difficulties with repository context, tools or verification. Propose focused improvements to the project instructions or development workflow based on observed problems.
 
 Use `PLANS.md` for the roadmap and `harness/build/` for active phase plans. Keep plans proportionate to the task. Record material decisions, completed work and available verification evidence in `harness/build-log.md` as part of the planned changes. Record subsequent CI results, review findings and deployment evidence in the PR. Incorporate final outcomes and PR links into the build log during the next planned change.
+
+Read only the latest relevant build-log entries. Search earlier entries when historical context is needed.
